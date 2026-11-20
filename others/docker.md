@@ -4,7 +4,7 @@ get images
 # 2. docker push
 upload an image to image repository for sharing
 # 3. docker images
-show images
+show downloaded images
 # 4. docker rmi
 remove images
 # 5. docker build
@@ -54,3 +54,50 @@ create a network
 add container to a network, can access container ip by container_name
 # 16. docker inspect [container_name]
 configuration of container, including network settings.
+# 17. container has a writable layer
+use docker exec -it as an os.
+somehow stored somewhere in host.
+suitable for temporary data.
+# 18. Docker Volume
+stored in a host folder. volume will exist after rm container and can be used again.
+suitable for database
+```
+docker volume create [volume_name]
+docker volume ls
+docker run -v [volume_name]:[path_in_container]
+```
+## 18.1 Bind Mount
+bind a folder in host to a folder in container
+suitable for developing and configuration
+```
+docker run -v [host_folder]:[container_folder]
+```
+# 19. Dockerfile
+```
+# base image
+FROM python:3.13-slim
+# current operating directory
+WORKDIR /app
+# copy and install dependencies
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+# copy all code files in current folder to working directory in container
+COPY . .
+# expose port to other containers
+EXPOSE 8000
+# start service after container started
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+## 19.1 .dockerignore
+ignore the files or folders when run docker command
+```
+.env
+*.pyc
+__pycache__/
+```
+# 20. docker build
+```
+docker build -t my-backend:1.0 .
+```
+-t [image_name]:[version]
+.: use current directory as context
