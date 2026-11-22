@@ -32,6 +32,8 @@ start programs in container
 list containers
 # 10. docker rm [container_name]/[container_id]...
 delete container
+## 10.1 docker rm -f
+force to remove, will stop service first
 # 11. docker logs
 show container logs
 # 12. docker exec -it [container_name] bash
@@ -52,6 +54,8 @@ default network bridge
 create a network
 ## 15.3 docker network connect [network_name] [container_name]
 add container to a network, can access container ip by container_name
+## 15.4 docker network rm [network_name]
+delete network
 # 16. docker inspect [container_name]
 configuration of container, including network settings.
 # 17. container has a writable layer
@@ -72,6 +76,8 @@ suitable for developing and configuration
 ```
 docker run -v [host_folder]:[container_folder]
 ```
+## 18.2 docker volume rm [volume_name]
+delete volume
 # 19. Dockerfile
 ```
 # base image
@@ -101,3 +107,32 @@ docker build -t my-backend:1.0 .
 ```
 -t [image_name]:[version]
 .: use current directory as context
+# 21. docker compose
+configuration file compose.yml(v2)/compose.yaml/docker-compose.yml(v1). Docker Compose V2 support V1 configuration file.
+## 21.1 docker compose up -d
+start command
+```
+# rebuild all containers
+docker compose up -d --build
+```
+## 21.2 compose.yml
+```
+# project name
+name: docker-demo
+services:
+  # service name, container name will be [projectname]-[servicename]
+  postgres:
+    image: postgres:17
+```
+will create a default network with name [projectname]_default
+## 21.3 docker compose restart
+restart all containers
+## 21.4 docker compose down
+stop containers and delete containers
+```
+# also delete volumes
+docker compose down -v
+```
+## 21.5 docker compose config
+check file compose.yml
+# 22. private image, use 'docker save' to get a .tar package, then use 'docker load' to install on your target server.
