@@ -102,7 +102,7 @@ ignore the files or folders when run docker command
 __pycache__/
 ```
 ## 19.2 CMD in dockerfile
-command will run when use 'docker run'
+command will run when use 'docker run', only the last CMD will run. ENTRYPOINT is a similar command.
 ```
 # create a file
 CMD sleep 60; touch /tmp/33.txt; sleep 30
@@ -122,6 +122,13 @@ show image environment variables
 can be used with 
 ```
 docker build --build-arg [arg_name]=[arg_value]
+```
+## 19.5 RUN
+use RUN to execute commands when build an image
+```
+RUN whoami
+RUN groupadd -r -g 1000 redis && useradd -r -u 1000 -g redis redis
+RUN whoami
 ```
 # 20. docker build
 ```
