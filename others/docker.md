@@ -101,6 +101,28 @@ ignore the files or folders when run docker command
 *.pyc
 __pycache__/
 ```
+## 19.2 CMD in dockerfile
+command will run when use 'docker run'
+```
+# create a file
+CMD sleep 60; touch /tmp/33.txt; sleep 30
+```
+## 19.3 ENV
+can be used to define a variable
+```
+ENV v='variable'
+```
+and be used with
+```
+docker run -it -e [env_name]=[env_value] image
+```
+### 19.3.1 docker env inspect [image_name]
+show image environment variables
+## 19.4 ARG
+can be used with 
+```
+docker build --build-arg [arg_name]=[arg_value]
+```
 # 20. docker build
 ```
 docker build -t my-backend:1.0 .
