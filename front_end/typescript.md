@@ -80,7 +80,7 @@ type ObjType = {
   name:string,
   age:number,
   gender:string,
-  action:(move:string) => string
+  action:(move:string) => string,
   // another way to define function type
   exist(place:string):void
 }
@@ -91,6 +91,9 @@ let obj:ObjType = {
   gender:'Male',
   action(move){
     console.log('take an action of ' + move)
+  },
+  exist(place) {
+    console.log('Currently in ' + place);
   }
 }
 ```
